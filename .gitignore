@@ -1,0 +1,15 @@
+# CDK
+cdk.out/
+*.swp
+.cdk.staging/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# OS
+.DS_Store
