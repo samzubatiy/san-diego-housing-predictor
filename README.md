@@ -108,33 +108,6 @@ All five fields are required. `neighborhood` must be one of the twelve values li
 in [data/README.md](data/README.md). Missing fields return HTTP 400; upstream failures
 return HTTP 500 with an `error` key.
 
-## Deploying
-
-Prerequisites: an AWS account with credentials configured, Python 3.12, Node.js, and
-the AWS CDK toolkit (`npm install -g aws-cdk`).
-
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-
-cdk bootstrap
-cdk deploy
-```
-
-The stack outputs `APIURL`, the full URL of the `/predict` resource.
-
-The front end is a single self-contained HTML file with no build step. Deploy it by
-syncing to the site bucket and invalidating the CDN:
-
-```bash
-aws s3 cp frontend/index.html s3://<your-bucket>/index.html --content-type text/html
-aws cloudfront create-invalidation --distribution-id <your-distribution-id> --paths "/index.html" "/"
-```
-
-The API URL is hard-coded in `frontend/index.html`; update it to match your own
-`APIURL` output before deploying the front end.
-
 ## Re-enabling inference
 
 The trained model artifacts are still in S3 and the SageMaker model objects still
