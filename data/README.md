@@ -47,12 +47,4 @@ square foot.
 ## Provenance
 
 This data is synthetic. It was generated programmatically rather than collected from
-listings or public transaction records. The perfectly balanced 500-rows-per-neighborhood
-distribution, the round bounds on `sqft` and `year_built`, and the independence of
-bedroom and bathroom counts all point to a generating script rather than observed data.
-
-This does not make the dataset useless. It is a reasonable stand-in for exercising a
-training and deployment pipeline end to end, which is what this project is about. But
-it does mean model metrics measure recovery of a generating function rather than
-real-world pricing accuracy. See [../docs/MODEL.md](../docs/MODEL.md) for what that
-implies about the reported R-squared.
+listings or public transaction records.
